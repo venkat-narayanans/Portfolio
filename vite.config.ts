@@ -10,5 +10,10 @@ export default defineConfig({
       '@': path.resolve('./src'),
     },
   },
+  server: {
+    watch: {
+      ignored: ['**/*.crdownload', '**/*.tmp', '**/*.part'],
+    },
+  },
 })
 

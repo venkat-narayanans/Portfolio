@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Hero } from './components/hero/Hero';
 import { AboutSection } from './components/sections/AboutSection';
-import { BentoSkills } from './components/sections/BentoSkills';
+import { SkillsDirectorScroll } from './components/sections/SkillsDirectorScroll';
 import { ProjectsShowcase } from './components/sections/ProjectsShowcase';
 import { TimelineSection } from './components/sections/TimelineSection';
 import { AchievementsSection } from './components/sections/AchievementsSection';
@@ -32,11 +32,7 @@ export const App: React.FC = () => {
       case 'beyond-code':
         return <BeyondCodePage onNavigate={setActivePage} />;
       case 'skills':
-        return (
-          <div className="pt-8 pb-24">
-            <BentoSkills />
-          </div>
-        );
+        return <SkillsDirectorScroll />;
       case 'projects':
         return (
           <div className="pt-8 pb-24">

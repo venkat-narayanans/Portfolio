@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import type { PageId } from '../ui/MacOSDock';
 
 // 💡 USER PHOTO CONFIGURATION: Replace this URL or local image path when ready!
-export const MY_PHOTO_URL = '/portfolio-img-png-clean.png';
+export const MY_PHOTO_URL = '/image-clean.png';
 
 interface HeroProps {
   onNavigate?: (page: PageId) => void;

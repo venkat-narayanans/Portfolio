@@ -22,3 +22,23 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment & Private Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+credentials*.json
+
+# Local private media & temp/duplicate files
+awards-pics/
+/image-clean.png
+(2).*
+* (2).*
+*.crdownload
+*.tmp
+*.part
