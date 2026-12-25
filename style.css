@@ -61,7 +61,7 @@ h2{font:800 clamp(34px,4.4vw,68px)/.98 var(--display);font-stretch:88%;letter-sp
 .gate svg{height:min(34svh,40vw);overflow:visible;fill:none;stroke:var(--paper);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 
 /* hero */
-.flow{position:relative;isolation:isolate}
+.flow{position:relative;isolation:isolate;overflow-x:clip}
 .line{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
 .line path,.rope path{fill:none;stroke:var(--pen);stroke-width:clamp(4px,.5vw,7px);stroke-linecap:round;stroke-linejoin:round}
 .pen{position:absolute;left:0;top:0;width:clamp(44px,5vw,72px);z-index:3;pointer-events:none;transform-origin:2% 98%;visibility:hidden}
@@ -179,10 +179,10 @@ h2{font:800 clamp(34px,4.4vw,68px)/.98 var(--display);font-stretch:88%;letter-sp
 @media(max-width:760px){
   .menu{justify-content:flex-start;padding-top:82px}
   .menu-links{margin:0}
-  .menu-links a{font-size:min(15vw,9.4svh)}
-  .menu-me{--h:min(37svh,74vw);right:-3vw;bottom:118px;height:var(--h)}
+  .menu-links a{font-size:min(12.8vw,8.1svh)}
+  .menu-me{--h:min(33svh,70vw);right:-3vw;bottom:118px;height:var(--h)}
   .click{display:none}
-  .menu-note{left:calc(var(--h)*1.054 - 103vw + var(--gut));top:33%;width:4.4em}
+  .menu-note{left:auto;right:calc(3vw + var(--gut));top:auto;bottom:calc(100% + 14px);width:4.4em;font-size:28px;text-align:right}
   .menu-foot{right:0;bottom:0;left:0;max-width:none;height:118px;align-content:center;padding:0 var(--gut);background:var(--pen)}
   .menu-foot a{padding:7px 0}
   .note{min-height:100svh;padding-block:20svh}
@@ -203,6 +203,14 @@ h2{font:800 clamp(34px,4.4vw,68px)/.98 var(--display);font-stretch:88%;letter-sp
   .sheet[open]{grid-template-columns:minmax(0,1fr)}
   .sheet-art>*{aspect-ratio:8/7}
 }
+/* touch screens */
+.held{overflow:hidden}
+.menu{overscroll-behavior:contain}
+.touch .skills li{width:max-content;transform-origin:0 50%;will-change:transform}
+.touch .hi{will-change:transform}
+.touch .menu-links a{transition:color .3s,translate .5s var(--ease)}
+.touch .wins-list b{transition:color .3s}
+.touch .pad{touch-action:pan-y}
 /* calm version: the line of work becomes a normal sideways scroller */
 .calm .work{overflow-x:auto}
 .calm .pen,.calm .rosette{display:none}

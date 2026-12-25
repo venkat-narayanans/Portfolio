@@ -3,17 +3,24 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 root.classList.toggle('calm', calm);
+/* touch screens get the same moves made from cheap transforms, and the phone's own scrolling */
+const touch = matchMedia('(pointer:coarse)').matches;
+root.classList.toggle('touch', touch);
 gsap.registerPlugin(ScrollTrigger);
 
 /* smooth scrolling */
 let lenis = null;
-if (!calm) {
+if (!calm && !touch) {
   lenis = new Lenis({ lerp: .1 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
-const goTo = y => lenis ? lenis.scrollTo(y, { duration: 1.4, force: true }) : typeof y === 'number' ? scrollTo(0, y) : y.scrollIntoView();
+const goTo = y => {
+  if (lenis) return lenis.scrollTo(y, { duration: 1.4, force: true });
+  scrollTo({ top: typeof y === 'number' ? y : y.getBoundingClientRect().top + scrollY, behavior: calm ? 'auto' : 'smooth' });
+};
+const hold = on => { lenis?.[on ? 'stop' : 'start'](); if (!lenis) root.classList.toggle('held', on); };  // page stays put behind the menu and sheet
 
 /* smooth curve through points */
 const curve = p => p.reduce((d, [x, y], i) => {
@@ -39,7 +46,7 @@ function stretchy(el) {
   const fit = () => {
     letters.forEach(s => s.style.setProperty('--w', 100));
     el.style.fontSize = '100px';
-    const w = letters.at(-1).getBoundingClientRect().right - letters[0].getBoundingClientRect().left;
+    const z = letters.at(-1), w = z.offsetLeft + z.offsetWidth - letters[0].offsetLeft;  // true width, even mid-animation
     el.style.fontSize = Math.min(100 * (el.clientWidth * .965) / w, innerHeight * .62) + 'px';
     letters.forEach(setWidth);
   };
@@ -87,7 +94,7 @@ const shots = WINS.map((w, i) => {
   li.append(b);
   $('.wins-list').append(li);
   f.className = w.wide ? 'shot wide' : 'shot';
-  if (w.image) f.append(Object.assign(new Image(), { src: w.image, alt: w.alt, width: 900, height: 720 }));
+  if (w.image) f.append(Object.assign(new Image(), { decoding: 'async', src: w.image, alt: w.alt, width: 900, height: 720 }));
   else f.innerHTML = `<svg viewBox="0 0 500 400" aria-hidden="true">${w.art}</svg>`;
   f.append(Object.assign(document.createElement('p'), { textContent: w.kind, ariaHidden: 'true' }));
   pile.insertBefore(f, rosette);
@@ -122,9 +129,9 @@ function fill(i) {
   if (p.link) link.href = p.link;
   if (!calm) gsap.fromTo('.sheet-art > *', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .8, ease: 'power4.inOut' });
 }
-function openSheet(i) { fill(i); sheet.showModal(); sheet.scrollTop = 0; lenis?.stop(); }
+function openSheet(i) { fill(i); sheet.showModal(); sheet.scrollTop = 0; hold(true); }
 sheet.setAttribute('data-lenis-prevent', '');
-sheet.addEventListener('close', () => lenis?.start());
+sheet.addEventListener('close', () => hold(false));
 sheet.addEventListener('click', e => {
   const go = e.target.dataset.go;
   if (e.target === sheet || go === '0') sheet.close();
@@ -158,7 +165,7 @@ function setMenu(open) {
   menuBtn.setAttribute('aria-expanded', open);
   menuBtn.textContent = open ? 'Close' : 'Menu';
   bar.classList.toggle('light', open || onBlue);
-  open ? lenis?.stop() : lenis?.start();
+  hold(open);
   if (!open) menuBtn.blur();
   if (open) {
     const mid = innerHeight / 2, now = [...links].reverse().find(a => { const r = $(a.hash === '#top' ? '.hero' : a.hash).getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }) || links.find(a => a.hash === '#work' && ScrollTrigger.getById('work')?.isActive);
@@ -184,7 +191,7 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 
 /* the line the pen draws */
 const flow = $('.flow'), linePath = $('.line path'), pen = $('.pen');
-let table = [], total = 0;
+let table = [], total = 0, spots = [], flowH = 0, penH = 60, lastTop = null;
 function drawLine() {
   const W = flow.clientWidth, small = W <= 760;
   const at = (s, fx, fy) => { const e = $(s); return [W * fx, e.offsetTop + e.offsetHeight * fy]; };
@@ -197,10 +204,12 @@ function drawLine() {
     at('.about', .425, .3), at('.about', .405, .5), at('.about', .43, .72), at('.about', .37, .84), at('.about', .28, .86), at('.about', .27, .81), at('.about', .35, .79), at('.about', .38, .88), at('.about', .2, .955), at('.about', -.06, .97)
   ]));
   total = linePath.getTotalLength();
-  table = [];
+  table = []; spots = []; flowH = flow.offsetHeight; penH = pen.clientHeight || 60; lastTop = null;
   let deepest = -1e9;
   for (let i = 0; i <= 500; i++) {
-    deepest = Math.max(deepest, linePath.getPointAtLength(total * i / 500).y);
+    const at = linePath.getPointAtLength(total * i / 500);
+    spots.push([at.x, at.y]);
+    deepest = Math.max(deepest, at.y);
     table.push(deepest);
   }
   linePath.style.strokeDasharray = `${total} ${total}`;
@@ -208,16 +217,19 @@ function drawLine() {
 let drawn = 0;
 function movePen() {
   if (calm || !total) return;
-  const top = flow.getBoundingClientRect().top;
-  if (top < -flow.offsetHeight - 200) return;
+  const top = -scrollY;  // the flow starts at the top of the page
+  if (top < -flowH - 200) return;
   const y = innerHeight * .64 - top;
   let i = table.findIndex(v => v > y);
   if (i < 0) i = 500;
   const want = top > -2 ? 0 : total * i / 500;
+  if (top === lastTop && drawn === want) return;  // nothing moved
+  lastTop = top;
   drawn += (want - drawn) * .12;
   if (Math.abs(want - drawn) < .3) drawn = want;
   linePath.style.strokeDashoffset = total - drawn;
-  const p = linePath.getPointAtLength(drawn), h = pen.clientHeight || 60;
+  const f = drawn / total * 500, j = Math.min(499, Math.floor(f)), k = f - j, h = penH;
+  const p = { x: spots[j][0] + (spots[j + 1][0] - spots[j][0]) * k, y: spots[j][1] + (spots[j + 1][1] - spots[j][1]) * k };
   const show = drawn > 4 && drawn < total - 40;
   pen.style.visibility = show ? 'visible' : 'hidden';
   linePath.style.visibility = drawn > 4 ? 'visible' : 'hidden';
@@ -257,7 +269,8 @@ function paint() {
 const spot = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
 pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); stroke = [spot(e)]; strokes.push(stroke); paint(); });
 pad.addEventListener('pointermove', e => { if (stroke) { stroke.push(spot(e)); paint(); } });
-for (const n of ['pointerup', 'pointercancel']) pad.addEventListener(n, () => stroke = null);
+pad.addEventListener('pointerup', () => stroke = null);
+pad.addEventListener('pointercancel', () => { if (stroke) { strokes = strokes.filter(s => s !== stroke); stroke = null; paint(); } });  // the swipe was a scroll, not a drawing
 wipe.onclick = () => { strokes = []; paint(); };
 new ResizeObserver(paint).observe(pad);
 
@@ -305,7 +318,8 @@ function motion() {
   }
   const intro = gsap.timeline({ delay: gate ? 1 : 0, defaults: { ease: 'power3.out' } });
   intro.from('.name span', { yPercent: 115, duration: 1.1, stagger: .05, ease: 'power4.out' })
-    .fromTo(name.letters, { w: 50 }, { w: 100, duration: 1.3, stagger: .05, ease: 'elastic.out(1,.6)', onUpdate: () => name.letters.forEach(setWidth) }, .15)
+    .add(touch ? gsap.from('.name', { scaleX: .6, duration: 1.3, ease: 'elastic.out(1,.6)' })
+      : gsap.fromTo(name.letters, { w: 50 }, { w: 100, duration: 1.3, stagger: .05, ease: 'elastic.out(1,.6)', onUpdate: () => name.letters.forEach(setWidth) }), .15)
     .from('.me img', { yPercent: 105, duration: 1.3, ease: 'power4.out' }, .35)
     .to(lines, { strokeDashoffset: 0, duration: 1, stagger: .14, ease: 'power2.inOut' }, 1.1)
     .add(typeIntro, .9);
@@ -329,7 +343,10 @@ function motion() {
   ScrollTrigger.create({ trigger: '.skills', start: 'top bottom', end: 'bottom top', onUpdate: () => {
     const reads = items.map(l => { const r = l.getBoundingClientRect(); return (r.top + r.height / 2) / innerHeight - .5; });
     items.forEach((l, i) => {
-      const n = Math.exp(-((reads[i] / .17) ** 2));
+      const n = Math.round(Math.exp(-((reads[i] / .17) ** 2)) * 100) / 100;
+      if (n === l.was) return;
+      l.was = n;
+      if (touch) { l.style.transform = `scaleX(${.55 + .6 * n})`; l.style.setProperty('--n', n * 100 + '%'); return; }
       l.style.setProperty('--w', 50 + 72 * n);
       l.style.setProperty('--n', n * 100 + '%');
     });
@@ -338,7 +355,7 @@ function motion() {
   /* washing line: sideways travel, prints swing with speed */
   let live = false, last = 0;
   const far = () => Math.max(0, track.scrollWidth - innerWidth);
-  const slide = gsap.to(track, { x: () => -far(), ease: 'none', scrollTrigger: { id: 'work', trigger: '.work', start: 'top top', end: () => '+=' + far(), pin: true, scrub: true, invalidateOnRefresh: true, onToggle: s => live = s.isActive } });
+  const slide = gsap.to(track, { x: () => -far(), ease: 'none', scrollTrigger: { id: 'work', trigger: '.work', start: 'top top', end: () => '+=' + far(), pin: true, anticipatePin: 1, scrub: true, invalidateOnRefresh: true, onToggle: s => live = s.isActive } });
 
   const swing = prints.map((b, i) => ({ b, a: 0, v: 0, k: .02 + (i % 3) * .004 }));
   gsap.ticker.add(() => {
@@ -391,7 +408,9 @@ function motion() {
     $('.work').addEventListener('click', () => tag.classList.remove('on'));
   }
 
-  gsap.fromTo(hi.letters, { w: 50 }, { w: 100, stagger: .04, ease: 'none', onUpdate: () => hi.letters.forEach(setWidth), scrollTrigger: { trigger: '.contact', start: 'top 60%', end: 'bottom bottom', scrub: .5 } });
+  const arrive = { ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 60%', end: 'bottom bottom', scrub: .5 } };
+  if (touch) gsap.fromTo('.hi', { scaleX: .5 }, { scaleX: 1, ...arrive });
+  else gsap.fromTo(hi.letters, { w: 50 }, { w: 100, stagger: .04, onUpdate: () => hi.letters.forEach(setWidth), ...arrive });
 
   gsap.ticker.add(movePen);
 }
