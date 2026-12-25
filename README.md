@@ -16,5 +16,6 @@ Then open `http://localhost:4174`.
 
 - `index.html`: text and links. Look for the `EDIT` comments.
 - `projects.js`: the projects in the Work section.
+- `wins.js`: the hackathon wins and their photos.
 - `style.css`: colours and fonts, at the top of the file.
 - `images/`: photos and the link preview.

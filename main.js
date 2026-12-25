@@ -76,6 +76,26 @@ const prints = PROJECTS.map((p, i) => {
   return b;
 });
 
+/* wins: names on one side, a pile of snapshots on the other */
+const wins = $('.wins'), pile = $('.pile'), rosette = $('.rosette');
+const shots = WINS.map((w, i) => {
+  const li = document.createElement('li'), b = document.createElement('button'), f = document.createElement('div');
+  b.innerHTML = '<b></b><i class="sr"></i><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C60 3 110 4 160 7S250 11 297 4"/></svg>';
+  $('b', b).textContent = w.name;
+  $('i', b).textContent = ' ' + w.kind;
+  b.onclick = () => { if (!calm) goTo(winAt(i)); };
+  li.append(b);
+  $('.wins-list').append(li);
+  f.className = w.wide ? 'shot wide' : 'shot';
+  if (w.image) f.append(Object.assign(new Image(), { src: w.image, alt: w.alt, width: 900, height: 720 }));
+  else f.innerHTML = `<svg viewBox="0 0 500 400" aria-hidden="true">${w.art}</svg>`;
+  f.append(Object.assign(document.createElement('p'), { textContent: w.kind, ariaHidden: 'true' }));
+  pile.insertBefore(f, rosette);
+  return { li, b, f, tilt: [-5, 4, -2.5, 5.5, -4, 2.5][i % 6], x: [-3, 3, -1, 4, -4, 1][i % 6], y: w.wide ? -50 : [2, -3, 3, -1, -4, 1][i % 6] };
+});
+/* the scroll position that shows win i */
+const winAt = i => wins.getBoundingClientRect().top + scrollY + (i + .5) / WINS.length * (wins.offsetHeight - innerHeight);
+
 /* copy the email address */
 const copy = $('.copy');
 copy.onclick = async () => {
@@ -339,6 +359,29 @@ function motion() {
     const st = slide.scrollTrigger, want = b.offsetLeft + b.offsetWidth / 2 - innerWidth / 2;
     goTo(st.start + gsap.utils.clamp(0, far(), want));
   }));
+
+  /* wins: each snapshot lands as its name comes up */
+  let top = -1;
+  shots.forEach(s => gsap.set(s.f, { y: () => innerHeight, rotation: s.tilt * 5 }));
+  gsap.set(rosette, { scale: 0 });
+  const deal = () => {
+    const r = wins.getBoundingClientRect(), n = WINS.length;
+    const now = r.top > innerHeight * .45 ? -1 : gsap.utils.clamp(0, n - 1, Math.floor(-r.top / (r.height - innerHeight) * n));
+    if (now === top) return;
+    let wait = 0;
+    shots.forEach((s, i) => {
+      s.li.classList.toggle('on', i === now);
+      s.f.classList.toggle('under', i < now);
+      if (i <= now && i > top) gsap.to(s.f, { xPercent: s.x, yPercent: s.y, y: 0, rotation: s.tilt, duration: .85, delay: wait++ * .07, ease: 'back.out(1.1)', overwrite: true });
+      if (i > now && i <= top) gsap.to(s.f, { y: innerHeight, rotation: s.tilt * 5, duration: .6, ease: 'power2.in', overwrite: true });
+    });
+    if (now >= 0) $('b', rosette).textContent = now + 1;
+    gsap.to(rosette, { scale: now < 0 ? 0 : 1, duration: .5, delay: top < 0 ? .5 : 0, ease: 'back.out(2)', overwrite: true });
+    gsap.to('.frill', { rotation: now * 67.5, svgOrigin: '0 0', duration: .9, ease: 'back.out(1.6)', overwrite: true });
+    top = now;
+  };
+  ScrollTrigger.create({ trigger: wins, start: 'top bottom', end: 'bottom top', onUpdate: deal, onRefresh: deal, onToggle: deal });
+  shots.forEach((s, i) => s.b.addEventListener('focus', () => { if (s.b.matches(':focus-visible')) goTo(winAt(i)); }));
 
   /* "Open" tag */
   if (matchMedia('(hover:hover)').matches) {
