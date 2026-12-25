@@ -1,32 +1,20 @@
-# React + TypeScript + Vite
+# Venkat's portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My personal site: [portfolio-nu-lilac-20.vercel.app](https://portfolio-nu-lilac-20.vercel.app/)
 
-Currently, two official plugins are available:
+Built with plain HTML, CSS and JavaScript, using GSAP and Lenis for the motion. There is no build step.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+python -m http.server 4174
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open `http://localhost:4174`.
+
+## Edit it
+
+- `index.html`: text and links. Look for the `EDIT` comments.
+- `projects.js`: the projects in the Work section.
+- `style.css`: colours and fonts, at the top of the file.
+- `images/`: photos and the link preview.

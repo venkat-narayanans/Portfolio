@@ -1,30 +1,144 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#02040a" />
-    
-    <!-- SEO Meta Tags -->
-    <title>Venkat Narayanan — AI Engineer & Creative Technologist</title>
-    <meta name="description" content="Portfolio of Venkat Narayanan — AI/ML Engineer, Full-Stack Developer, and Hackathon Builder specializing in Graph Neural Networks, Computer Vision, and Autonomous Systems." />
-    <meta name="keywords" content="Venkat Narayanan, AI Engineer, Machine Learning, Graph Neural Networks, Full Stack, Portfolio, Creative Technologist, React, Three.js, Python, Automation" />
-    <meta name="author" content="Venkat Narayanan" />
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venkat, software developer</title>
+<meta name="description" content="Venkat is a software developer heading into AI, building custom software, websites and applications.">
+<meta name="theme-color" content="#c3e3f6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c3e3f6'/><path d='M5 20c5-16 9-12 7-3s4 9 7 1 6-5 8-3' fill='none' stroke='%23b3200f' stroke-width='3.5' stroke-linecap='round'/></svg>">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<!-- EDIT: change this address in all three places if you get your own domain -->
+<link rel="canonical" href="https://portfolio-nu-lilac-20.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-nu-lilac-20.vercel.app/">
+<meta property="og:title" content="Venkat, software developer">
+<meta property="og:description" content="I turn rough ideas into software, websites and apps. Lately, I’m teaching them to think.">
+<meta property="og:image" content="https://portfolio-nu-lilac-20.vercel.app/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Venkat in glasses and a striped polo shirt beside the name venkat">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
 
-    <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Venkat Narayanan — AI Engineer & Creative Technologist" />
-    <meta property="og:description" content="Building high-impact AI systems, Graph ML architectures, and cinematic digital experiences." />
-    <meta property="twitter:card" content="summary_large_image" />
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Venkat, back to top">venkat;</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#02040a] text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<nav id="menu" class="menu" aria-label="Main" inert>
+  <!-- EDIT: data-note is the handwritten line beside your photo -->
+  <ul class="menu-links">
+    <li><a href="#top" data-note="back to where it started">Home</a></li>
+    <li><a href="#about" data-note="what I can make for you">About</a></li>
+    <li><a href="#work" data-note="four things I've built">Work</a></li>
+    <li><a href="#questions" data-note="the usual ones, answered">Questions</a></li>
+    <li><a href="#contact" data-note="go on, I'd love to hear it">Say hi</a></li>
+  </ul>
+  <div class="menu-me"><p class="menu-note" aria-hidden="true"></p><img src="images/venkat-3-warm.webp" alt=""><svg class="click" viewBox="0 0 100 100" aria-hidden="true"><path d="M88 62 60 44M80 86 44 82M99 44 84 14"/></svg></div>
+  <div class="menu-foot">
+    <a href="mailto:venkatnarayananns@gmail.com">venkatnarayananns@gmail.com</a>
+    <a href="https://github.com/venkat-narayanans">GitHub</a> <a href="https://www.linkedin.com/in/venkatnarayanans/">LinkedIn</a> <a href="https://www.instagram.com/im_venk4t/">Instagram</a>
+    <p>It's <time class="clock"></time> for me in India</p>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="flow">
+    <svg class="line" aria-hidden="true"><path/></svg>
+    <svg class="pen" viewBox="0 0 90 90" aria-hidden="true">
+      <path d="M2 88 10 62 28 80Z" fill="var(--light)"/><path d="M2 88 5 78 12 85Z" fill="var(--dark)"/>
+      <path d="M10 62 60 12 78 30 28 80Z" fill="var(--pen)"/><path d="M60 12 66 6Q75 0 83 7T84 24L78 30Z" fill="var(--sun)"/>
+    </svg>
+
+    <section class="hero" aria-label="Introduction">
+      <!-- EDIT: your one-line introduction -->
+      <p class="intro">I turn rough ideas into software, websites and apps. Lately, I’m teaching them to think.</p>
+
+      <!-- EDIT: your photo is images/venkat-2.webp (a cut-out with a see-through background) -->
+      <div class="me">
+        <img src="images/venkat-2.webp" width="1123" height="1403" alt="Venkat in glasses and a striped polo shirt, looking over one shoulder" fetchpriority="high">
+        <svg class="doodles" viewBox="0 0 400 500" aria-hidden="true">
+          <path class="ln" transform="translate(0 -12)" d="M44 52C14 49 10 64 12 90S16 126-14 134C16 142 14 152 12 178S14 219 44 216"/>
+          <path class="ln" transform="translate(10 -22)" d="M292 46C324 43 330 58 328 84S324 120 356 128C324 136 326 146 328 172S326 196 312 200"/>
+          <path class="ln thin wide" d="M424 34 396 58 422 80M464 22 448 94M482 34 510 56 486 80"/>
+          <path class="ln thin wide" d="M412 124q12-24 24-2t24-4 24 0"/>
+        </svg>
+      </div>
+
+      <!-- EDIT: your name. Any length works, it fits itself to the page -->
+      <h1 class="name" aria-label="Venkat">venkat</h1>
+    </section>
+
+    <section class="note" aria-label="What I believe">
+      <!-- EDIT: one span per handwritten line -->
+      <p><span>Most software</span> <span>is louder than</span> <span>it needs to be.</span> <span>I'd rather write</span> <span>one good line.</span></p>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-text">
+        <h2>Give me the messy version</h2>
+        <!-- EDIT: about you -->
+        <p>Half an idea or a page of notes is enough to start. Tell me what you need, and I'll shape it into software, a website or an app that people enjoy using.</p>
+        <p>I'm on my way to becoming an AI engineer. I learn fast, ask the awkward questions early, and care as much about how it works as how it looks.</p>
+        <a class="link" href="#contact">Tell me about it</a>
+      </div>
+      <!-- EDIT: what you do -->
+      <ul class="skills">
+        <li>Software</li><li>Websites</li><li>Applications</li><li>AI models</li><li>Dashboards</li><li>Blockchain</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="track">
+      <svg class="rope" aria-hidden="true"><path/></svg>
+      <div class="work-head"><h2 id="work-h">Work, hung out to&nbsp;dry</h2><p>Pick one to look closer.</p></div>
+      <!-- the prints are made from projects.js -->
+    </div>
+  </section>
+
+  <section class="questions" id="questions">
+    <h2>Before you write</h2>
+    <!-- EDIT: questions people ask you -->
+    <dl>
+      <div><dt>What do you need to start?</dt><dd>A sentence about what it's for and who it's for. We can find the rest together.</dd></div>
+      <div><dt>Do you take small jobs?</dt><dd>Yes. One small thing that works is often the better project.</dd></div>
+      <div><dt>What's it like working with you?</dt><dd>You see rough work early and often. I'd rather be wrong in week one than polished in week six.</dd></div>
+      <div><dt>When should I not hire you?</dt><dd>If it has to look exactly like everyone else's. There are quicker ways to get that.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <canvas class="pad" aria-label="Drawing area"></canvas>
+  <div class="pad-bar"><p>Draw me something while you're here. Only you can see it.</p><button class="wipe" hidden>Wipe it clean</button></div>
+  <h2 class="hi" aria-label="Say hi">say_hi()</h2>
+  <div class="ends">
+    <!-- EDIT: your email and links -->
+    <p class="mail-row"><a class="mail" href="mailto:venkatnarayananns@gmail.com">venkatnarayananns@gmail.com</a> <button class="copy" aria-live="polite">Copy</button></p>
+    <ul><li><a href="https://www.linkedin.com/in/venkatnarayanans/">LinkedIn</a></li><li><a href="https://www.instagram.com/im_venk4t/">Instagram</a></li><li><a href="https://github.com/venkat-narayanans">GitHub</a></li><li><a href="#top">Back to top</a></li></ul>
+  </div>
+</footer>
+
+<div class="tag" aria-hidden="true"><span>Open</span></div>
+
+<dialog class="sheet" aria-labelledby="sheet-h">
+  <div class="sheet-art"></div>
+  <div class="sheet-text"><h2 id="sheet-h"></h2><p class="sheet-kind"></p><p class="sheet-about"></p><p class="sheet-stack"></p><a class="link sheet-link" target="_blank" rel="noopener">Visit the site</a>
+  <div class="sheet-nav"><button data-go="-1">Previous</button><button data-go="1">Next</button><button data-go="0">Close</button></div></div>
+</dialog>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="projects.js"></script>
+<script src="main.js"></script>
+</body>
 </html>
