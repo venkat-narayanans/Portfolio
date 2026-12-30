@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Venkat, software developer</title>
 <meta name="description" content="Venkat is a software developer heading into AI, building custom software, websites and applications.">
-<meta name="theme-color" content="#c3e3f6">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c3e3f6'/><path d='M5 20c5-16 9-12 7-3s4 9 7 1 6-5 8-3' fill='none' stroke='%23b3200f' stroke-width='3.5' stroke-linecap='round'/></svg>">
+<meta name="theme-color" content="#b3200f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='1' width='30' height='30' fill='%23fbfdff' stroke='%232a628f' stroke-width='2' stroke-dasharray='4 3'/><path d='M0 0h17v32H0z' fill='%23b3200f'/><path d='M15 0h4v32h-4z' fill='%23ffc935'/></svg>">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <!-- EDIT: change this address in all three places if you get your own domain -->
 <link rel="canonical" href="https://portfolio-nu-lilac-20.vercel.app/">
@@ -15,133 +15,115 @@
 <meta property="og:title" content="Venkat, software developer">
 <meta property="og:description" content="I turn rough ideas into software, websites and apps. Lately, I’m teaching them to think.">
 <meta property="og:image" content="https://portfolio-nu-lilac-20.vercel.app/images/share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Venkat in glasses and a striped polo shirt beside the name venkat">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Spline+Sans+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
 
 <header class="bar">
-  <a class="mark" href="#top" aria-label="Venkat, back to top">venkat;</a>
+  <a class="mark" href="#top" aria-label="Venkat, back to top">Venkat</a>
+  <button class="mode" role="switch" aria-checked="true" aria-label="Show the finished site"><span>Rough</span><i></i><span>Ready</span></button>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
 <nav id="menu" class="menu" aria-label="Main" inert>
-  <!-- EDIT: data-note is the handwritten line beside your photo -->
-  <ul class="menu-links">
-    <li><a href="#top" data-note="back to where it started">Home</a></li>
-    <li><a href="#about" data-note="what I can make for you">About</a></li>
-    <li><a href="#work" data-note="four things I've built">Work</a></li>
-    <li><a href="#wins" data-note="a small pile of them">Wins</a></li>
-    <li><a href="#questions" data-note="the usual ones, answered">Questions</a></li>
-    <li><a href="#contact" data-note="go on, I'd love to hear it">Say hi</a></li>
-  </ul>
-  <div class="menu-me"><p class="menu-note" aria-hidden="true"></p><img src="images/venkat-3-cut.webp" alt=""><svg class="click" viewBox="0 0 100 100" aria-hidden="true"><path d="M88 62 60 44M80 86 44 82M99 44 84 14"/></svg></div>
-  <div class="menu-foot">
-    <a href="mailto:venkatnarayananns@gmail.com">venkatnarayananns@gmail.com</a>
-    <a href="https://github.com/venkat-narayanans">GitHub</a> <a href="https://www.linkedin.com/in/venkatnarayanans/">LinkedIn</a> <a href="https://www.instagram.com/im_venk4t/">Instagram</a>
-    <p>It's <time class="clock"></time> for me in India</p>
+  <div class="face">
+    <ul class="menu-links">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#wins">Wins</a></li>
+      <li><a href="#questions">Questions</a></li>
+      <li><a href="#contact">Say hi</a></li>
+    </ul>
+    <img class="menu-me" src="images/venkat-3-cut.webp" data-sketch="images/venkat-3-sketch.webp" width="1300" height="1233" alt="">
+    <div class="menu-foot">
+      <p>It's <time class="clock"></time> for me in India</p>
+      <a href="mailto:venkatnarayananns@gmail.com">venkatnarayananns@gmail.com</a>
+      <a href="https://github.com/venkat-narayanans">GitHub</a> <a href="https://www.linkedin.com/in/venkatnarayanans/">LinkedIn</a> <a href="https://www.instagram.com/im_venk4t/">Instagram</a>
+    </div>
   </div>
 </nav>
 
 <main id="top">
-  <div class="flow">
-    <svg class="line" aria-hidden="true"><path/></svg>
-    <svg class="pen" viewBox="0 0 90 90" aria-hidden="true">
-      <path d="M2 88 10 62 28 80Z" fill="var(--light)"/><path d="M2 88 5 78 12 85Z" fill="var(--dark)"/>
-      <path d="M10 62 60 12 78 30 28 80Z" fill="var(--pen)"/><path d="M60 12 66 6Q75 0 83 7T84 24L78 30Z" fill="var(--sun)"/>
-    </svg>
+  <!-- every .build has one .face. The rough draft of it is made automatically -->
+  <section class="hero build" aria-label="Introduction">
+    <div class="face">
+      <!-- EDIT: your introduction -->
+      <h1>Venkat turns rough ideas into software</h1>
+      <p class="lead">Websites and apps, too. Lately, I'm teaching them to think.</p>
+      <!-- EDIT: your photo and its sketch -->
+      <img class="me" src="images/venkat-2.webp" data-sketch="images/venkat-2-sketch.webp" width="1123" height="1403" alt="Venkat in glasses and a striped polo shirt, looking over one shoulder" fetchpriority="high">
+      <b class="memo" style="--x:var(--gut);--y:70%">big headline, keep it honest</b><b class="memo right" style="--x:4%;--y:16%">me, looking busy</b>
+    </div>
+    <button class="grip" role="slider" aria-label="Drag between rough and ready" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 11 6 20l9 9M25 11l9 9-9 9"/></svg></button>
+  </section>
 
-    <section class="hero" aria-label="Introduction">
-      <!-- EDIT: your one-line introduction -->
-      <p class="intro">I turn rough ideas into software, websites and apps. Lately, I’m teaching them to think.</p>
-
-      <!-- EDIT: your photo is images/venkat-2.webp (a cut-out with a see-through background) -->
-      <div class="me">
-        <img src="images/venkat-2.webp" width="1123" height="1403" alt="Venkat in glasses and a striped polo shirt, looking over one shoulder" fetchpriority="high">
-        <svg class="doodles" viewBox="0 0 400 500" aria-hidden="true">
-          <path class="ln" transform="translate(0 -12)" d="M44 52C14 49 10 64 12 90S16 126-14 134C16 142 14 152 12 178S14 219 44 216"/>
-          <path class="ln" transform="translate(10 -22)" d="M292 46C324 43 330 58 328 84S324 120 356 128C324 136 326 146 328 172S326 196 312 200"/>
-          <path class="ln thin wide" d="M424 34 396 58 422 80M464 22 448 94M482 34 510 56 486 80"/>
-          <path class="ln thin wide" d="M412 124q12-24 24-2t24-4 24 0"/>
-        </svg>
-      </div>
-
-      <!-- EDIT: your name. Any length works, it fits itself to the page -->
-      <h1 class="name" aria-label="Venkat">venkat</h1>
-    </section>
-
-    <section class="note" aria-label="What I believe">
-      <!-- EDIT: one span per handwritten line -->
-      <p><span>Most software</span> <span>is louder than</span> <span>it needs to be.</span> <span>I'd rather write</span> <span>one good line.</span></p>
-    </section>
-
-    <section class="about" id="about">
-      <div class="about-text">
-        <h2>Give me the messy version</h2>
-        <!-- EDIT: about you -->
-        <p>Half an idea or a page of notes is enough to start. Tell me what you need, and I'll shape it into software, a website or an app that people enjoy using.</p>
-        <p>I'm on my way to becoming an AI engineer. I learn fast, ask the awkward questions early, and care as much about how it works as how it looks.</p>
-        <a class="link" href="#contact">Tell me about it</a>
-      </div>
-      <!-- EDIT: what you do -->
-      <ul class="skills">
-        <li>Software</li><li>Websites</li><li>Applications</li><li>AI models</li><li>Dashboards</li><li>Blockchain</li>
-      </ul>
-    </section>
-  </div>
+  <section class="about" id="about">
+    <div class="about-text">
+      <h2>Give me the messy version</h2>
+      <!-- EDIT: about you -->
+      <p>Half an idea or a page of notes is enough to start. Tell me what you need, and I'll shape it into software, a website or an app that people enjoy using.</p>
+      <p>I'm on my way to becoming an AI engineer. I learn fast, ask the awkward questions early, and care as much about how it works as how it looks.</p>
+    </div>
+    <!-- EDIT: what you do -->
+    <ul class="parts">
+      <li class="build p1"><div class="face"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="10" y="12" width="124" height="92" fill="#fbfdff"/><path d="M10 12h124v18H10z" fill="#1c1a30"/><path d="M24 46h54v8H24zM36 62h70v8H36zM36 78h42v8H36z" fill="#b3200f"/><rect x="112" y="52" width="78" height="60" fill="#ffc935"/><path d="M112 52h78v14h-78z" fill="#1c1a30"/></svg><span>Software</span></div></li>
+      <li class="build p2"><div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="#c3e3f6"/><ellipse cx="60" cy="60" rx="20" ry="48" fill="#4c8fc4"/><path d="M12 56h96v8H12z" fill="#1c1a30"/></svg><span>Websites</span></div></li>
+      <li class="build p3"><div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="4" width="56" height="112" rx="10" fill="#1c1a30"/><rect x="40" y="14" width="44" height="86" fill="#fbfdff"/><circle cx="62" cy="46" r="15" fill="#b3200f"/><path d="M46 74h32v7H46zM46 86h20v7H46z" fill="#4c8fc4"/></svg><span>Applications</span></div></li>
+      <li class="build p4"><div class="face"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M34 30 100 22 166 40M34 30l66 66 66-56M34 92l66-70M34 92l66 4 66-56" fill="none" stroke="#fbfdff" stroke-width="4"/><circle cx="34" cy="30" r="15" fill="#ffc935"/><circle cx="34" cy="92" r="15" fill="#ffc935"/><circle cx="100" cy="22" r="15" fill="#c3e3f6"/><circle cx="100" cy="96" r="15" fill="#c3e3f6"/><circle cx="166" cy="40" r="20" fill="#fbfdff"/></svg><span>AI models</span></div></li>
+      <li class="build p5"><div class="face"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 70h20v42H10z" fill="#ffc935"/><path d="M36 40h20v72H36z" fill="#fbfdff"/><path d="M62 56h20v56H62z" fill="#ff9384"/><path d="M88 14h20v98H88z" fill="#ffc935"/></svg><span>Dashboards</span></div></li>
+      <li class="build p6"><div class="face"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M50 60h100" stroke="#1c1a30" stroke-width="8"/><rect x="12" y="34" width="52" height="52" fill="#b3200f"/><rect x="74" y="34" width="52" height="52" fill="#fbfdff"/><rect x="136" y="34" width="52" height="52" fill="#2a628f"/></svg><span>Blockchain</span></div></li>
+    </ul>
+  </section>
 
   <section class="work" id="work" aria-labelledby="work-h">
-    <div class="track">
-      <svg class="rope" aria-hidden="true"><path/></svg>
-      <div class="work-head"><h2 id="work-h">Work, hung out to&nbsp;dry</h2><p>Pick one to look closer.</p></div>
-      <!-- the prints are made from projects.js -->
-    </div>
+    <h2 id="work-h">Four rough ideas, finished</h2>
+    <!-- the cards are made from projects.js -->
+    <div class="cards"></div>
   </section>
 
   <section class="wins" id="wins" aria-labelledby="wins-h">
-    <div class="wins-stage">
-      <!-- EDIT: the wins themselves are in wins.js -->
-      <div class="wins-text">
-        <h2 id="wins-h">Six times they called us up</h2>
-        <ol class="wins-list"></ol>
-      </div>
-      <div class="pile">
-        <div class="rosette" aria-hidden="true"><svg viewBox="-60 -60 120 150"><path d="M-26 26-38 84-18 72-6 88 4 34ZM26 26 38 84 18 72 6 88-4 34Z" fill="var(--pen)"/><path class="frill" d="M43.0 0.0L49.0 9.8L39.7 16.5L41.6 27.8L30.4 30.4L27.8 41.6L16.5 39.7L9.8 49.0L0.0 43.0L-9.8 49.0L-16.5 39.7L-27.8 41.6L-30.4 30.4L-41.6 27.8L-39.7 16.5L-49.0 9.8L-43.0 0.0L-49.0 -9.8L-39.7 -16.5L-41.6 -27.8L-30.4 -30.4L-27.8 -41.6L-16.5 -39.7L-9.8 -49.0L-0.0 -43.0L9.8 -49.0L16.5 -39.7L27.8 -41.6L30.4 -30.4L41.6 -27.8L39.7 -16.5L49.0 -9.8Z" fill="var(--sun)" stroke="var(--sun)" stroke-width="7" stroke-linejoin="round"/><circle r="31" fill="var(--light)"/></svg><b>1</b></div>
-      </div>
-    </div>
+    <h2 id="wins-h">Six that won something</h2>
+    <!-- the photos are made from wins.js -->
+    <ol class="shots"></ol>
   </section>
 
   <section class="questions" id="questions">
-    <h2>Before you write</h2>
+    <h2>Good to know</h2>
     <!-- EDIT: questions people ask you -->
     <dl>
       <div><dt>What do you need to start?</dt><dd>A sentence about what it's for and who it's for. We can find the rest together.</dd></div>
       <div><dt>Do you take small jobs?</dt><dd>Yes. One small thing that works is often the better project.</dd></div>
       <div><dt>What's it like working with you?</dt><dd>You see rough work early and often. I'd rather be wrong in week one than polished in week six.</dd></div>
-      <div><dt>When should I not hire you?</dt><dd>If it has to look exactly like everyone else's. There are quicker ways to get that.</dd></div>
+      <div><dt>What if I change my mind halfway?</dt><dd>Then the plan changes. It's a lot cheaper to turn around in week two than after launch.</dd></div>
     </dl>
   </section>
 </main>
 
-<footer class="contact" id="contact">
-  <canvas class="pad" aria-label="Drawing area"></canvas>
-  <div class="pad-bar"><p>Draw me something while you're here. Only you can see it.</p><button class="wipe" hidden>Wipe it clean</button></div>
-  <h2 class="hi" aria-label="Say hi">say_hi()</h2>
-  <div class="ends">
+<footer class="contact build" id="contact">
+  <div class="face">
+    <h2>Got a rough idea?</h2>
+    <div class="try">
+      <div class="try-in">
+        <label for="idea">Type it badly. That's allowed.</label>
+        <textarea id="idea" rows="5" maxlength="140" placeholder="an app that tells me when my plants are thirsty"></textarea>
+      </div>
+      <div class="try-out"><p aria-hidden="true"></p></div>
+    </div>
+    <a class="send" href="mailto:venkatnarayananns@gmail.com">Email it to me</a>
     <!-- EDIT: your email and links -->
-    <p class="mail-row"><a class="mail" href="mailto:venkatnarayananns@gmail.com">venkatnarayananns@gmail.com</a> <button class="copy" aria-live="polite">Copy</button></p>
-    <ul><li><a href="https://www.linkedin.com/in/venkatnarayanans/">LinkedIn</a></li><li><a href="https://www.instagram.com/im_venk4t/">Instagram</a></li><li><a href="https://github.com/venkat-narayanans">GitHub</a></li><li><a href="#top">Back to top</a></li></ul>
+    <div class="ends">
+      <p class="mail-row"><a class="mail" href="mailto:venkatnarayananns@gmail.com">venkatnarayananns@gmail.com</a> <button class="copy" aria-live="polite">Copy</button></p>
+      <ul><li><a href="https://www.linkedin.com/in/venkatnarayanans/">LinkedIn</a></li><li><a href="https://www.instagram.com/im_venk4t/">Instagram</a></li><li><a href="https://github.com/venkat-narayanans">GitHub</a></li><li><a href="#top">Back to top</a></li></ul>
+    </div>
   </div>
 </footer>
-
-<div class="tag" aria-hidden="true"><span>Open</span></div>
 
 <dialog class="sheet" aria-labelledby="sheet-h">
   <div class="sheet-art"></div>
@@ -150,7 +132,6 @@
 </dialog>
 
 <script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="projects.js"></script>
 <script src="wins.js"></script>
