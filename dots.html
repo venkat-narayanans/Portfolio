@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Venkat, dots</title>
+<link rel="icon" href="images/icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arima:wght@400..700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#1d4a4f;--fg:#fbf6ea;--gold:#ffb020;--type:"Arima",system-ui,sans-serif}
+main{position:relative;height:100svh;min-height:600px;overflow:clip}
+.floor{position:absolute;right:2vw;top:50%;translate:0 -50%;width:min(96svh,56vw);aspect-ratio:1;overflow:visible}
+.floor .dot{fill:var(--gold)}
+.floor path{fill:none;stroke:var(--fg);stroke-width:.085;stroke-linecap:round;stroke-linejoin:round}
+.floor .hit{fill:transparent;cursor:pointer}
+.floor .hit:hover{fill:#ffb02055}
+.me{position:absolute;right:calc(2vw + min(96svh,56vw)/2);translate:50% 0;bottom:0;height:min(66svh,42vw);width:auto;pointer-events:none}
+.say{position:absolute;left:clamp(18px,4vw,64px);top:50%;translate:0 -54%;width:38vw;pointer-events:none}
+.say h1{font-size:clamp(50px,min(8vw,17svh),150px);font-weight:700;line-height:.98;letter-spacing:-.03em}
+.say p{font-size:clamp(18px,1.4vw,23px);max-width:25em;margin-top:18px}
+.again{pointer-events:auto;font-size:19px;font-weight:700;color:var(--bg);background:var(--gold);padding:12px 24px;border-radius:99px;margin-top:20px;min-height:48px}
+@media(max-width:760px){main{height:auto;min-height:100svh;padding:2vw 0 90px}.floor{position:relative;right:0;top:0;translate:0 0;width:96vw;margin:auto}.me{right:50%;bottom:auto;top:32vw;height:66vw}.say{position:static;translate:0 0;width:auto;padding:14px 18px 0}.say h1{font-size:min(17vw,10svh)}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="floor" aria-hidden="true"></svg>
+  <img class="me" src="images/venkat-2.webp" width="1123" height="1403" alt="Venkat in glasses and a striped polo shirt">
+  <div class="say">
+    <h1>Venkat joins the dots</h1>
+    <p>You bring the scattered bits. I find the line that runs through them, and it comes out as software.</p>
+    <button class="again">Draw another</button>
+  </div>
+</main>
+<nav class="pick" aria-label="Compare the three directions">
+<a href="index.html">Next word</a>
+<a href="dots.html" aria-current="page">Dots</a>
+<a href="stripes.html">Stripes</a>
+</nav>
+<script>
+/* a kolam: a grid of dots and looping lines around them. Each pair of neighbours either
+   lets the line cross between them or turns it back. */
+const svg = document.querySelector('.floor'), NS = 'http://www.w3.org/2000/svg';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W = 11, H = 11, C = 5;
+let open_;
+const has = (i, j) => Math.abs(i - C) + Math.abs(j - C) <= C + 1 && i >= 0 && j >= 0 && i < W && j < H;
+const key = (x, y) => x + ',' + y;                       // positions are kept in quarters
+const mirror = (x, y) => { const X = (W - 1) * 4, Y = (H - 1) * 4; return [[x, y], [X - x, y], [x, Y - y], [X - x, Y - y]].map(p => key(...p)); };
+function edges() { const e = []; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { if (has(i, j) && has(i + 1, j)) e.push([i * 4 + 2, j * 4, 0]); if (has(i, j) && has(i, j + 1)) e.push([i * 4, j * 4 + 2, 1]); } return e; }
+function fresh() {
+  open_ = {};
+  for (const [x, y] of edges()) { const k = key(x, y); if (k in open_) continue; const v = Math.random() < .66; for (const m of mirror(x, y)) open_[m] = v; }
+}
+function loops() {
+  const link = {}, join = (a, b, c) => { (link[key(...a)] ||= []).push([b, c]); (link[key(...b)] ||= []).push([a, c]); };
+  const tile = (x, y, vertical, crossing, lo, hi) => {
+    const a = [x - 1, y - 1], b = [x + 1, y - 1], c = [x + 1, y + 1], d = [x - 1, y + 1], m = [x, y];
+    if (crossing) { join(a, c, null); join(b, d, null); }
+    else if (vertical) { if (lo) join(a, b, m); if (hi) join(d, c, m); }
+    else { if (lo) join(a, d, m); if (hi) join(b, c, m); }
+  };
+  for (let j = 0; j < H; j++) for (let i = 0; i <= W; i++) tile(i * 4 - 2, j * 4, 0, has(i - 1, j) && has(i, j) && open_[key(i * 4 - 2, j * 4)], has(i - 1, j), has(i, j));
+  for (let j = 0; j <= H; j++) for (let i = 0; i < W; i++) tile(i * 4, j * 4 - 2, 1, has(i, j - 1) && has(i, j) && open_[key(i * 4, j * 4 - 2)], has(i, j - 1), has(i, j));
+  const out = [], used = new Set(), id = (a, b, c) => [key(...a), key(...b)].sort().join('|') + (c || '');
+  for (const k in link) for (const [b0, c0] of link[k]) {
+    let a = k.split(',').map(Number), b = b0, c = c0;
+    if (used.has(id(a, b, c))) continue;
+    let d = `M${a[0] / 4} ${a[1] / 4}`;
+    while (!used.has(id(a, b, c))) {
+      used.add(id(a, b, c));
+      d += c ? `Q${c[0] / 4} ${c[1] / 4} ${b[0] / 4} ${b[1] / 4}` : `L${b[0] / 4} ${b[1] / 4}`;
+      const from = id(a, b, c), n = link[key(...b)].find(([p, q]) => id(b, p, q) !== from);
+      if (!n) break;
+      a = b; [b, c] = n;
+    }
+    out.push(d);
+  }
+  return out;
+}
+const el = (n, o) => { const e = document.createElementNS(NS, n); for (const k in o) e.setAttribute(k, o[k]); return e; };
+function draw(slow) {
+  svg.replaceChildren();
+  const g = el('g', {}); svg.append(g);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (has(i, j)) g.append(el('circle', { class: 'dot', cx: i, cy: j, r: .085 }));
+  loops().forEach(d => {
+    const p = el('path', { d }); g.append(p);
+    if (calm) return;
+    const n = p.getTotalLength(), t = slow ? Math.min(6500, 900 + n * 34) : 700;
+    p.style.strokeDasharray = n;
+    p.animate([{ strokeDashoffset: n }, { strokeDashoffset: 0 }], { duration: t, delay: slow ? 350 : 0, fill: 'backwards', easing: 'cubic-bezier(.45,.05,.3,1)' }).onfinish = () => p.style.strokeDasharray = '';
+  });
+  for (const [x, y] of edges()) { const h = el('circle', { class: 'hit', cx: x / 4, cy: y / 4, r: .3 }); h.onclick = () => { const v = !open_[key(x, y)]; for (const m of mirror(x, y)) open_[m] = v; draw(false); }; g.append(h); }
+}
+svg.setAttribute('viewBox', '-.7 -.7 11.4 11.4');
+fresh(); draw(true);
+document.querySelector('.again').onclick = () => { fresh(); draw(true); };
+</script>
+</body>
+</html>

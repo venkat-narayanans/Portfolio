@@ -3,157 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Venkat, software developer</title>
-<meta name="description" content="Venkat is a software developer heading into AI, building custom software, websites and applications.">
-<meta name="theme-color" content="#c3e3f6">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c3e3f6'/><path d='M5 20c5-16 9-12 7-3s4 9 7 1 6-5 8-3' fill='none' stroke='%23b3200f' stroke-width='3.5' stroke-linecap='round'/></svg>">
-<link rel="apple-touch-icon" href="images/icon-180.png">
-<!-- EDIT: change this address in all three places if you get your own domain -->
-<link rel="canonical" href="https://portfolio-nu-lilac-20.vercel.app/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://portfolio-nu-lilac-20.vercel.app/">
-<meta property="og:title" content="Venkat, software developer">
-<meta property="og:description" content="I turn rough ideas into software, websites and apps. Lately, I’m teaching them to think.">
-<meta property="og:image" content="https://portfolio-nu-lilac-20.vercel.app/images/share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Venkat in glasses and a striped polo shirt beside the name venkat">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="robots" content="noindex">
+<title>Venkat, next word</title>
+<link rel="icon" href="images/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#ffb3cf;--fg:#4b0a22;--type:"Bricolage Grotesque",system-ui,sans-serif;--dark:#4b0a22;--ink:#4b0a22;--light:#fff4f8;--white:#fff4f8;--paper:#ffd6e5;--tint:#ffd6e5;--pen:#e0321c;--sun:#ffe14d;--sun-deep:#e8b400;--sun-pale:#fff1a6;--pen-soft:#ff8a70;--pen-pale:#ffd0c4;--pop:#2f6df0;--pop-deep:#1c46a8;--blush:#ffc7b8}
+main{min-height:100svh;position:relative;overflow:clip}
+.say{position:relative;z-index:2;padding:clamp(24px,5vh,60px) clamp(18px,4vw,64px) 120px;width:min(100%,68vw)}
+.line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .24em;font-size:clamp(50px,min(11vw,21svh),210px);font-weight:800;font-stretch:80%;line-height:.88;letter-spacing:-.035em}
+.line button{letter-spacing:inherit}
+.line button:hover{text-decoration:line-through;text-decoration-thickness:.07em}
+.next{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:1vh}
+.next button{--s:1;text-align:left;font-size:calc(clamp(30px,min(8vw,15svh),150px)*var(--s));font-weight:800;font-stretch:80%;letter-spacing:-.03em;line-height:.98;color:#d0286a;padding:2px 0;min-height:44px;transform-origin:0 50%;transition:color .15s,translate .25s}
+.next button:hover,.next button:focus-visible{color:var(--fg);translate:.25em 0}
+.next button.go{color:#fff4f8;background:var(--fg);padding:8px 22px;font-size:clamp(22px,2vw,34px);letter-spacing:-.01em;margin-top:8px}
+.hint{margin-top:22px;max-width:27em}
+.me{position:absolute;z-index:1;right:-2vw;bottom:0;height:min(86svh,58vw);width:auto}
+@media(max-width:760px){.say{width:100%;padding-bottom:0}.line{font-size:19vw}.next button{font-size:calc(14vw*var(--s))}.me{position:relative;right:0;margin:10px 0 0 auto;height:auto;width:72vw}.hint{font-size:17px}}
+</style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
-
-<header class="bar">
-  <a class="mark" href="#top" aria-label="Venkat, back to top">venkat;</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-</header>
-
-<nav id="menu" class="menu" aria-label="Main" inert>
-  <!-- EDIT: data-note is the handwritten line beside your photo -->
-  <ul class="menu-links">
-    <li><a href="#top" data-note="back to where it started">Home</a></li>
-    <li><a href="#about" data-note="what I can make for you">About</a></li>
-    <li><a href="#work" data-note="four things I've built">Work</a></li>
-    <li><a href="#wins" data-note="a small pile of them">Wins</a></li>
-    <li><a href="#questions" data-note="the usual ones, answered">Questions</a></li>
-    <li><a href="#contact" data-note="go on, I'd love to hear it">Say hi</a></li>
-  </ul>
-  <div class="menu-me"><p class="menu-note" aria-hidden="true"></p><img src="images/venkat-3-cut.webp" alt=""><svg class="click" viewBox="0 0 100 100" aria-hidden="true"><path d="M88 62 60 44M80 86 44 82M99 44 84 14"/></svg></div>
-  <div class="menu-foot">
-    <a href="mailto:venkatnarayananns@gmail.com">venkatnarayananns@gmail.com</a>
-    <a href="https://github.com/venkat-narayanans">GitHub</a> <a href="https://www.linkedin.com/in/venkatnarayanans/">LinkedIn</a> <a href="https://www.instagram.com/im_venk4t/">Instagram</a>
-    <p>It's <time class="clock"></time> for me in India</p>
+<main>
+  <div class="say">
+    <h1 class="line" aria-live="polite"></h1>
+    <div class="next"></div>
+    <p class="hint">Finish the sentence. The bigger the word, the more likely it is.</p>
   </div>
-</nav>
-
-<main id="top">
-  <div class="flow">
-    <svg class="line" aria-hidden="true"><path/></svg>
-    <svg class="pen" viewBox="0 0 90 90" aria-hidden="true">
-      <path d="M2 88 10 62 28 80Z" fill="var(--light)"/><path d="M2 88 5 78 12 85Z" fill="var(--dark)"/>
-      <path d="M10 62 60 12 78 30 28 80Z" fill="var(--pen)"/><path d="M60 12 66 6Q75 0 83 7T84 24L78 30Z" fill="var(--sun)"/>
-    </svg>
-
-    <section class="hero" aria-label="Introduction">
-      <!-- EDIT: your one-line introduction -->
-      <p class="intro">I turn rough ideas into software, websites and apps. Lately, I’m teaching them to think.</p>
-
-      <!-- EDIT: your photo is images/venkat-2.webp (a cut-out with a see-through background) -->
-      <div class="me">
-        <img src="images/venkat-2.webp" width="1123" height="1403" alt="Venkat in glasses and a striped polo shirt, looking over one shoulder" fetchpriority="high">
-        <svg class="doodles" viewBox="0 0 400 500" aria-hidden="true">
-          <path class="ln" transform="translate(0 -12)" d="M44 52C14 49 10 64 12 90S16 126-14 134C16 142 14 152 12 178S14 219 44 216"/>
-          <path class="ln" transform="translate(10 -22)" d="M292 46C324 43 330 58 328 84S324 120 356 128C324 136 326 146 328 172S326 196 312 200"/>
-          <path class="ln thin wide" d="M424 34 396 58 422 80M464 22 448 94M482 34 510 56 486 80"/>
-          <path class="ln thin wide" d="M412 124q12-24 24-2t24-4 24 0"/>
-        </svg>
-      </div>
-
-      <!-- EDIT: your name. Any length works, it fits itself to the page -->
-      <h1 class="name" aria-label="Venkat">venkat</h1>
-    </section>
-
-    <section class="note" aria-label="What I believe">
-      <!-- EDIT: one span per handwritten line -->
-      <p><span>Most software</span> <span>is louder than</span> <span>it needs to be.</span> <span>I'd rather write</span> <span>one good line.</span></p>
-    </section>
-
-    <section class="about" id="about">
-      <div class="about-text">
-        <h2>Give me the messy version</h2>
-        <!-- EDIT: about you -->
-        <p>Half an idea or a page of notes is enough to start. Tell me what you need, and I'll shape it into software, a website or an app that people enjoy using.</p>
-        <p>I'm on my way to becoming an AI engineer. I learn fast, ask the awkward questions early, and care as much about how it works as how it looks.</p>
-        <a class="link" href="#contact">Tell me about it</a>
-      </div>
-      <!-- EDIT: what you do -->
-      <ul class="skills">
-        <li>Software</li><li>Websites</li><li>Applications</li><li>AI models</li><li>Dashboards</li><li>Blockchain</li>
-      </ul>
-    </section>
-  </div>
-
-  <section class="work" id="work" aria-labelledby="work-h">
-    <div class="track">
-      <svg class="rope" aria-hidden="true"><path/></svg>
-      <div class="work-head"><h2 id="work-h">Work, hung out to&nbsp;dry</h2><p>Pick one to look closer.</p></div>
-      <!-- the prints are made from projects.js -->
-    </div>
-  </section>
-
-  <section class="wins" id="wins" aria-labelledby="wins-h">
-    <div class="wins-stage">
-      <!-- EDIT: the wins themselves are in wins.js -->
-      <div class="wins-text">
-        <h2 id="wins-h">Six times they called us up</h2>
-        <ol class="wins-list"></ol>
-      </div>
-      <div class="pile">
-        <div class="rosette" aria-hidden="true"><svg viewBox="-60 -60 120 150"><path d="M-26 26-38 84-18 72-6 88 4 34ZM26 26 38 84 18 72 6 88-4 34Z" fill="var(--pen)"/><path class="frill" d="M43.0 0.0L49.0 9.8L39.7 16.5L41.6 27.8L30.4 30.4L27.8 41.6L16.5 39.7L9.8 49.0L0.0 43.0L-9.8 49.0L-16.5 39.7L-27.8 41.6L-30.4 30.4L-41.6 27.8L-39.7 16.5L-49.0 9.8L-43.0 0.0L-49.0 -9.8L-39.7 -16.5L-41.6 -27.8L-30.4 -30.4L-27.8 -41.6L-16.5 -39.7L-9.8 -49.0L-0.0 -43.0L9.8 -49.0L16.5 -39.7L27.8 -41.6L30.4 -30.4L41.6 -27.8L39.7 -16.5L49.0 -9.8Z" fill="var(--sun)" stroke="var(--sun)" stroke-width="7" stroke-linejoin="round"/><circle r="31" fill="var(--light)"/></svg><b>1</b></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="questions" id="questions">
-    <h2>Before you write</h2>
-    <!-- EDIT: questions people ask you -->
-    <dl>
-      <div><dt>What do you need to start?</dt><dd>A sentence about what it's for and who it's for. We can find the rest together.</dd></div>
-      <div><dt>Do you take small jobs?</dt><dd>Yes. One small thing that works is often the better project.</dd></div>
-      <div><dt>What's it like working with you?</dt><dd>You see rough work early and often. I'd rather be wrong in week one than polished in week six.</dd></div>
-      <div><dt>When should I not hire you?</dt><dd>If it has to look exactly like everyone else's. There are quicker ways to get that.</dd></div>
-    </dl>
-  </section>
+  <img class="me" src="images/venkat-2.webp" width="1123" height="1403" alt="Venkat in glasses and a striped polo shirt">
 </main>
-
-<footer class="contact" id="contact">
-  <canvas class="pad" aria-label="Drawing area"></canvas>
-  <div class="pad-bar"><p>Draw me something while you're here. Only you can see it.</p><button class="wipe" hidden>Wipe it clean</button></div>
-  <h2 class="hi" aria-label="Say hi">say_hi()</h2>
-  <div class="ends">
-    <!-- EDIT: your email and links -->
-    <p class="mail-row"><a class="mail" href="mailto:venkatnarayananns@gmail.com">venkatnarayananns@gmail.com</a> <button class="copy" aria-live="polite">Copy</button></p>
-    <ul><li><a href="https://www.linkedin.com/in/venkatnarayanans/">LinkedIn</a></li><li><a href="https://www.instagram.com/im_venk4t/">Instagram</a></li><li><a href="https://github.com/venkat-narayanans">GitHub</a></li><li><a href="#top">Back to top</a></li></ul>
-  </div>
-</footer>
-
-<div class="tag" aria-hidden="true"><span>Open</span></div>
-
-<dialog class="sheet" aria-labelledby="sheet-h">
-  <div class="sheet-art"></div>
-  <div class="sheet-text"><h2 id="sheet-h"></h2><p class="sheet-kind"></p><p class="sheet-about"></p><p class="sheet-stack"></p><a class="link sheet-link" target="_blank" rel="noopener">Visit the site</a>
-  <div class="sheet-nav"><button data-go="-1">Previous</button><button data-go="1">Next</button><button data-go="0">Close</button></div></div>
-</dialog>
-
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="projects.js"></script>
-<script src="wins.js"></script>
-<script src="main.js"></script>
+<nav class="pick" aria-label="Compare the three directions">
+<a href="index.html" aria-current="page">Next word</a>
+<a href="dots.html">Dots</a>
+<a href="stripes.html">Stripes</a>
+</nav>
+<script>
+/* a tiny language model that only knows about one person: word -> [next word, how likely] */
+const M = {
+  Venkat: [['builds', 1], ['is learning', .8], ['won', .6]],
+  builds: [['software', 1], ['websites', .86], ['apps', .72]],
+  software: [['that feels simple.', 1], ['that thinks.', .8], ['from half an idea.', .66]],
+  websites: [['people enjoy using.', 1], ['that load fast.', .8], ['like this one.', .64]],
+  apps: [['that keep people safe.', 1], ['for college events.', .8], ['that charge cars.', .64]],
+  'is learning': [['to teach machines.', 1], ['AI, out loud.', .8], ['something right now.', .62]],
+  won: [['six times.', 1], ['a very tall trophy.', .78]],
+};
+const line = document.querySelector('.line'), next = document.querySelector('.next'), hint = document.querySelector('.hint');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let said = ['Venkat'];
+function fly(el, from) {
+  if (calm || !from) return;
+  const to = el.getBoundingClientRect();
+  el.animate([{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.height / to.height})`, color: '#d0286a' }, { transformOrigin: '0 0', transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.9,.2,1)' });
+}
+function draw(from) {
+  line.replaceChildren(...said.map((w, i) => {
+    const b = document.createElement('button');
+    b.textContent = w; b.title = i ? 'Take this word back' : 'Start again';
+    b.onclick = () => { said = said.slice(0, Math.max(1, i)); draw(); };
+    return b;
+  }));
+  fly(line.lastChild, from);
+  const opts = M[said.at(-1)];
+  next.replaceChildren(...(opts || [['Say it another way', 0]]).map(([w, s], i) => {
+    const b = document.createElement('button');
+    b.textContent = w; s ? b.style.setProperty('--s', s) : b.className = 'go';
+    b.onclick = () => { const r = b.getBoundingClientRect(); if (s) said.push(w); else said = ['Venkat']; draw(s ? r : null); };
+    if (!calm) b.animate([{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: '0 0' }], { duration: 320, delay: 120 + i * 70, fill: 'backwards', easing: 'ease-out' });
+    return b;
+  }));
+  hint.textContent = opts ? 'Finish the sentence. The bigger the word, the more likely it is.' : 'Tap any word above to change it.';
+}
+draw();
+</script>
 </body>
 </html>
